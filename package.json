@@ -1,0 +1,15 @@
+{
+  "name": "starfall-town",
+  "version": "1.0.0",
+  "description": "星落镇 - 奇幻RPG文字冒险游戏（腾讯云黑客松赛题三）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["game", "rpg", "ai", "narrative"],
+  "author": "",
+  "license": "MIT"
+}

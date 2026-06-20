@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: starfall-town
+    runtime: node
+    plan: free
+    buildCommand: "echo 'No build needed'"
+    startCommand: "node server.js"
+    envVars:
+      - key: ZHIPU_API_KEY
+        sync: false  # 在 Render 控制台手动填入
+      - key: NODE_ENV
+        value: production

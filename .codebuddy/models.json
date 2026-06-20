@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "vendor": "Zhipu",
+      "url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "apiKey": "${ZHIPU_API_KEY}",
+      "maxInputTokens": 128000,
+      "maxOutputTokens": 8192,
+      "supportsToolCall": true
+    }
+  ],
+  "availableModels": [
+    "glm-5.2"
+  ]
+}

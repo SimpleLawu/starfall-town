@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星落镇 - 作品介绍 | 腾讯云黑客松</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: #0a0a1a;
+            color: #e8e0d0;
+            line-height: 1.8;
+        }
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        .slide-content {
+            max-width: 900px;
+            width: 100%;
+        }
+        h1 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 3em;
+            color: #c9a84c;
+            text-align: center;
+            text-shadow: 0 0 30px rgba(201,168,76,0.3);
+            margin-bottom: 16px;
+        }
+        h2 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 2em;
+            color: #c9a84c;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #2a2a4a;
+            padding-bottom: 12px;
+        }
+        h3 {
+            font-size: 1.3em;
+            color: #4a90d9;
+            margin: 16px 0 8px;
+        }
+        p {
+            margin-bottom: 12px;
+            color: #a09880;
+        }
+        .subtitle {
+            text-align: center;
+            color: #4a90d9;
+            font-size: 1.2em;
+            margin-bottom: 32px;
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(201,168,76,0.15);
+            border: 1px solid #c9a84c;
+            border-radius: 20px;
+            color: #c9a84c;
+            font-size: 0.85em;
+            margin: 4px;
+        }
+        .ai-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: linear-gradient(135deg, rgba(74,144,217,0.3), rgba(142,68,173,0.3));
+            border: 1px solid #4a90d9;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: bold;
+            margin: 4px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .feature-card {
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #2a2a4a;
+            border-radius: 8px;
+        }
+        .feature-card .icon {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+        .feature-card h4 {
+            color: #c9a84c;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            font-size: 0.9em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            padding: 10px 16px;
+            border: 1px solid #2a2a4a;
+            text-align: left;
+        }
+        th {
+            background: rgba(201,168,76,0.1);
+            color: #c9a84c;
+        }
+        td {
+            color: #a09880;
+            font-size: 0.9em;
+        }
+        .highlight {
+            color: #c9a84c;
+            font-weight: bold;
+        }
+        .accent-blue { color: #4a90d9; }
+        .accent-green { color: #27ae60; }
+        .accent-purple { color: #8e44ad; }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        ul li {
+            padding: 6px 0;
+            color: #a09880;
+        }
+        ul li::before {
+            content: '✦ ';
+            color: #c9a84c;
+        }
+        .center { text-align: center; }
+        .timeline { position: relative; padding-left: 40px; margin: 20px 0; }
+        .timeline::before {
+            content: ''; position: absolute; left: 18px; top: 0; bottom: 0;
+            width: 2px; background: linear-gradient(180deg, #c9a84c, #4a90d9, #8e44ad);
+        }
+        .timeline-item { position: relative; margin-bottom: 24px; padding-left: 20px; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -26px; top: 6px;
+            width: 12px; height: 12px; border-radius: 50%;
+            border: 2px solid #c9a84c; background: #0a0a1a;
+        }
+        .timeline-era { color: #c9a84c; font-weight: bold; font-size: 0.9em; }
+        .timeline-event { color: #a09880; font-size: 0.9em; margin-top: 4px; }
+        .faction-card {
+            padding: 16px; margin-bottom: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #2a2a4a; border-radius: 8px;
+            border-left: 4px solid #c9a84c;
+        }
+        .faction-card h4 { margin-bottom: 6px; }
+        .faction-card p { font-size: 0.85em; margin-bottom: 4px; }
+        .shard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+        .shard-card {
+            padding: 14px; background: rgba(255,255,255,0.03);
+            border: 1px solid #2a2a4a; border-radius: 8px; text-align: center;
+        }
+        .shard-card .shard-icon { font-size: 2em; margin-bottom: 6px; }
+        .shard-card .shard-name { color: #c9a84c; font-weight: bold; margin-bottom: 4px; }
+        .shard-card .shard-desc { font-size: 0.8em; color: #a09880; }
+        .world-map { 
+            padding: 24px; background: rgba(255,255,255,0.02);
+            border: 1px solid #2a2a4a; border-radius: 12px; margin: 16px 0;
+        }
+        .map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .map-loc {
+            padding: 12px 8px; text-align: center;
+            background: rgba(201,168,76,0.05); border: 1px solid #2a2a4a;
+            border-radius: 6px; font-size: 0.85em;
+        }
+        .map-loc .loc-icon { font-size: 1.6em; display: block; margin-bottom: 4px; }
+        .map-loc .loc-name { color: #c9a84c; font-weight: bold; }
+        .map-loc .loc-desc { font-size: 0.75em; color: #a09880; margin-top: 2px; }
+        .map-loc.hub { border-color: #c9a84c; background: rgba(201,168,76,0.1); grid-column: span 3; }
+        .magic-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9em; }
+        .magic-table th { padding: 8px 12px; }
+        .magic-table td { padding: 8px 12px; font-size: 0.85em; }
+        @media (max-width: 768px) {
+            .feature-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2em; }
+            .slide { padding: 40px 20px; }
+            .map-grid { grid-template-columns: repeat(2, 1fr); }
+            .map-loc.hub { grid-column: span 2; }
+            .shard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 第1页：封面 -->
+<div class="slide">
+    <div class="slide-content center">
+        <div style="font-size:1em;color:#4a90d9;margin-bottom:16px;">AI CAN DO IT | 腾讯云黑客松 游戏开发挑战赛</div>
+        <h1>星 落 镇</h1>
+        <div style="font-size:1.4em;color:#8e44ad;margin-bottom:8px;">Starfall Town</div>
+        <div class="subtitle">赛题三：叙事类游戏 — AI 重塑叙事体验</div>
+        <div style="margin:20px 0;">
+            <span class="ai-badge">🤖 AI 世界观生成</span>
+            <span class="ai-badge">💬 AI 智能 NPC 对话</span>
+            <span class="ai-badge">🎨 AI 游戏原画生成</span>
+            <span class="ai-badge">🎵 AI 音效/音乐生成</span>
+        </div>
+        <p style="margin-top:32px;">一款融合经营模拟 + 剧情驱动 + 开放探索的 AI 叙事浏览器游戏</p>
+        <p>使用 <span class="highlight">CodeBuddy</span> 作为核心开发工具完成全部开发</p>
+    </div>
+</div>
+
+<!-- 第2页：赛题定位 -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>📌 赛题定位</h2>
+        <h3>赛题三：叙事类游戏</h3>
+        <p>以 AI 重塑叙事体验。借助 AI 技术构建丰富的世界观与角色体系，打造拥有智能交互、动态剧情、个性化叙事的沉浸式游戏体验。</p>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">🏪</div>
+                <h4>经营模拟</h4>
+                <p>玩家经营店铺、管理资源，AI 驱动的 NPC 拥有自主行为逻辑、记忆与情感反馈，每个决策引发世界状态动态演化。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📖</div>
+                <h4>剧情驱动</h4>
+                <p>强故事线为核心，AI 生成世界观背景与关键视觉，智能 NPC 推进剧情发展，实现分支叙事与多结局体验。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🗺️</div>
+                <h4>开放探索</h4>
+                <p>AI 共同构建开放世界，玩家自由探索、自由对话，遇见具有独立人格的 AI 角色，体验非线性的故事发现。</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🎭</div>
+                <h4>涌现式叙事</h4>
+                <p>故事并非预先编写，而是从 AI 与玩家的互动中自然生长。每一次游玩都产生独一无二的叙事体验。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第3页：AI 创作说明 -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>🤖 AI 创作模块说明</h2>
+        <p>本作品在以下 <span class="highlight">全部四个环节</span> 中实现了完全的 AI 内容产出：</p>
+        
+        <table>
+            <tr>
+                <th>创作模块</th>
+                <th>AI 实现方式</th>
+                <th>具体内容</th>
+            </tr>
+            <tr>
+                <td><span class="highlight">🌍 世界观 & 剧情</span></td>
+                <td>CodeBuddy AI 辅助代码生成</td>
+                <td>
+                    • AI 生成完整世界观：艾瑟兰大陆、星落镇、星核碎片传说<br>
+                    • AI 生成六大NPC角色设定（背景、性格、记忆、情感）<br>
+                    • AI 生成多势力关系网（小镇议会/守护者/暗影教团/商会）<br>
+                    • AI 驱动分支叙事与多结局系统
+                </td>
+            </tr>
+            <tr>
+                <td><span class="highlight">🎨 游戏原画</span></td>
+                <td>Canvas 程序化生成 + AI 算法</td>
+                <td>
+                    • AI 程序化生成9个场景视觉（广场/镇政厅/星塔/集市/酒馆/铁匠铺/森林/矿洞/暗巷）<br>
+                    • 基于伪随机种子的星空生成算法<br>
+                    • 动态粒子效果与场景氛围渲染<br>
+                    • 场景元素程序化绘制（建筑/树木/光影）
+                </td>
+            </tr>
+            <tr>
+                <td><span class="highlight">🎵 声音表演</span></td>
+                <td>Web Audio API 程序化音频合成</td>
+                <td>
+                    • AI 生成吟游诗人五声音阶旋律<br>
+                    • 程序化音效系统（收集/点击/通知）<br>
+                    • AI 生成的原创歌词<br>
+                    • 环境氛围音频合成
+                </td>
+            </tr>
+            <tr>
+                <td><span class="highlight">🛡️ 安全体系</span></td>
+                <td>前端输入校验 + 状态管理</td>
+                <td>
+                    • 玩家输入安全过滤<br>
+                    • 游戏状态防篡改机制<br>
+                    • 异常行为识别与防护
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<!-- 第4页：AI 对话系统深度 -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>💬 AI 智能 NPC 对话系统</h2>
+        <p>本游戏实现了深度的 AI 对话系统，每个 NPC 都具有独立人格：</p>
+        
+        <h3>核心特性</h3>
+        <ul>
+            <li><span class="highlight">6个独立 NPC</span>：镇长艾德温、守护者塞拉、商人马库斯、吟游诗人莉莉、铁匠老罗、神秘人</li>
+            <li><span class="highlight">AI 性格系统</span>：每个 NPC 拥有特质、情绪、说话风格、喜好与厌恶</li>
+            <li><span class="highlight">动态记忆系统</span>：NPC 记住与玩家的对话历史，对话内容随好感度变化</li>
+            <li><span class="highlight">关键词响应</span>：基于自然语言关键词的智能对话匹配（暗影、星核、塞拉、帮助等）</li>
+            <li><span class="highlight">好感度系统</span>：与 NPC 互动提升好感度，好感度影响对话内容和可用选项</li>
+            <li><span class="highlight">自由文本输入</span>：玩家可以自由输入文字与 NPC 交流，而非仅限于预设选项</li>
+            <li><span class="highlight">打字机效果</span>：NPC 回复带逐字显示动画，增强沉浸感</li>
+            <li><span class="highlight">时间/地点系统</span>：NPC 在不同时间出现在不同地点，行为随时间变化</li>
+        </ul>
+    </div>
+</div>
+
+<!-- 第5页：AI 世界观深度 -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>🌍 AI 生成的世界观体系</h2>
+        
+        <h3>世界背景（AI 生成）</h3>
+        <p style="font-style:italic;padding:16px;background:rgba(255,255,255,0.03);border-left:3px solid #c9a84c;">
+            "在遥远的艾瑟兰大陆边缘，有一座被世人遗忘的小镇——星落镇。千年前，一颗蕴含神秘力量的流星坠落于此...当七枚星核碎片重聚之时，星落镇将面临最终的选择。"
+        </p>
+        
+        <h3>AI 生成要素</h3>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h4>📜 历史脉络</h4>
+                <p>6个时代节点的完整编年史，从星落纪元前1000年到现代</p>
+            </div>
+            <div class="feature-card">
+                <h4>⚔️ 势力关系</h4>
+                <p>4大势力：小镇议会、星核守护者、暗影教团、商会联盟，各有领袖、目标和冲突</p>
+            </div>
+            <div class="feature-card">
+                <h4>📐 规则体系</h4>
+                <p>声望/精力/关系/星核碎片/日夜循环五大核心规则</p>
+            </div>
+            <div class="feature-card">
+                <h4>💎 星核碎片</h4>
+                <p>7枚碎片分别代表光明、暗影、生命、时间、空间、灵魂、命运</p>
+            </div>
+        </div>
+        
+        <h3>5个主线任务（AI 生成的叙事线）</h3>
+        <ol style="color:#a09880;padding-left:20px;">
+            <li>初到星落镇 — 熟悉小镇，与NPC建立联系</li>
+            <li>暗影初现 — 调查暗影教团活动</li>
+            <li>星核碎片追踪 — 深入森林寻找碎片</li>
+            <li>真相之路 — 揭开暗影教团背后的秘密</li>
+            <li>七星连珠 — 在预言之夜做出最终选择（多结局）</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ★★★ 第6页：完整编年史与势力详解 ★★★ -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>📜 完整编年史 — 艾瑟兰大陆·星落镇</h2>
+        
+        <h3>星落纪元时间线</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-era">星落纪元前1000年 · 星坠之年</div>
+                <div class="timeline-event">一颗蕴含神秘力量的流星划破艾瑟兰大陆的夜空，坠落在现今星落镇所在的山谷中。撞击产生的巨大能量撕裂了空间，在撞击坑深处形成了一道连接异维度的裂隙。流星碎裂为七枚星核碎片，散落在方圆百里之内。当地蛮族部落将此视为神迹，开始在撞击坑周边定居。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">星落纪元前500年 · 小镇奠基</div>
+                <div class="timeline-event">第一批来自北方王国的拓荒者发现了这片蕴含特殊能量的土地。他们在古蛮族遗址上建立了星落镇，以撞击坑为中心修建了中央广场。第一位守护者家族在此时出现，立誓世代守护星核碎片。星塔的基石在此时期奠定。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">星落纪元前200年 · 力量觉醒</div>
+                <div class="timeline-event">星核碎片的神秘力量被系统性地发现和研究。第一枚碎片"光明"被镶嵌在星塔之巅，小镇从此沐浴在柔和的星光之下。学者们发现每枚碎片都对应着宇宙中的一种原初力量，并开始编纂《星核法典》。星泪湖底的古代祭坛在此时期被湖水淹没。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">星落纪元前50年 · 暗影降临</div>
+                <div class="timeline-event">来自异维度的暗影教团首次通过裂隙入侵星落镇。他们声称星核碎片属于他们的世界，被流星意外带到了艾瑟兰大陆。守护者家族浴血奋战，以惨烈代价击退了暗影教团。战后，地下封印室被建造在镇政厅下方，部分碎片被封印。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">星落纪元元年 · 议会成立</div>
+                <div class="timeline-event">为应对日益复杂的局势，星落镇正式建立议会制度。第一任镇长由守护者家族与镇民共同推举。商会联盟在此时获得了合法地位，小镇进入了长达数百年的和平发展期。观星台和学院在此期间建立。</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-era">星落纪元现在 · 七星连珠前夕</div>
+                <div class="timeline-event">预言中的七星连珠之夜即将到来。暗影教团在森林边缘重新活跃，守护者塞拉日夜戒备。第八颗流星的痕迹被发现，暗示着更大的秘密。一位旅人来到了星落镇——他的选择将决定整个艾瑟兰大陆的命运。</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ★★★ 第7页：势力关系与碎片详解 ★★★ -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>⚔️ 势力图谱 & 星核碎片详解</h2>
+        
+        <h3>四大势力</h3>
+        <div class="faction-card" style="border-left-color: #c9a84c;">
+            <h4 style="color:#c9a84c;">🏛️ 小镇议会 — 秩序的守护者</h4>
+            <p><span class="highlight">领袖：</span>镇长艾德温（第七任）</p>
+            <p><span class="highlight">目标：</span>维持星落镇的和平与繁荣，平衡各方势力</p>
+            <p><span class="highlight">立场：</span>中立偏保守，倾向于封印碎片以保护小镇安全</p>
+            <p><span class="highlight">成员：</span>守夜人奥托、占星师奥琳、学者埃利奥特</p>
+        </div>
+        <div class="faction-card" style="border-left-color: #4a90d9;">
+            <h4 style="color:#4a90d9;">💫 星核守护者 — 碎片的看守人</h4>
+            <p><span class="highlight">领袖：</span>守护者塞拉（第七代）</p>
+            <p><span class="highlight">目标：</span>保护星核碎片不被滥用，防止暗影教团夺取</p>
+            <p><span class="highlight">立场：</span>坚决封印派，认为碎片力量过于危险</p>
+            <p><span class="highlight">秘密：</span>塞拉的妹妹十年前在暗影教团袭击中失踪</p>
+        </div>
+        <div class="faction-card" style="border-left-color: #c0392b;">
+            <h4 style="color:#c0392b;">🌑 暗影教团 — 异界的追寻者</h4>
+            <p><span class="highlight">领袖：</span>???（神秘人，真实身份为塞拉失踪的妹妹）</p>
+            <p><span class="highlight">目标：</span>夺取全部星核碎片，打开维度之门拯救濒临消亡的暗影世界</p>
+            <p><span class="highlight">立场：</span>并非纯粹邪恶，而是为生存而战的异界居民</p>
+            <p><span class="highlight">真相：</span>星核碎片原本属于暗影世界，被流星意外带到艾瑟兰</p>
+        </div>
+        <div class="faction-card" style="border-left-color: #27ae60;">
+            <h4 style="color:#27ae60;">💰 商会联盟 — 利益的天秤</h4>
+            <p><span class="highlight">领袖：</span>商人马库斯</p>
+            <p><span class="highlight">目标：</span>通过星核碎片相关贸易获取利益</p>
+            <p><span class="highlight">立场：</span>灵活多变，哪方出价高就支持哪方</p>
+            <p><span class="highlight">暗线：</span>黑市有星核碎片仿制品流通，马库斯掌握大量情报</p>
+        </div>
+
+        <h3 style="margin-top: 28px;">💎 七枚星核碎片</h3>
+        <div class="shard-grid">
+            <div class="shard-card">
+                <div class="shard-icon">☀️</div>
+                <div class="shard-name">光明碎片</div>
+                <div class="shard-desc">镶嵌于星塔之巅，赋予小镇永恒星光</div>
+            </div>
+            <div class="shard-card">
+                <div class="shard-icon">🌑</div>
+                <div class="shard-name">暗影碎片</div>
+                <div class="shard-desc">藏于暗影教团，连接异维度的钥匙</div>
+            </div>
+            <div class="shard-card">
+                <div class="shard-icon">🌿</div>
+                <div class="shard-name">生命碎片</div>
+                <div class="shard-desc">藏于星落森林深处，万物生长的源头</div>
+            </div>
+            <div class="shard-card">
+                <div class="shard-icon">⏳</div>
+                <div class="shard-name">时间碎片</div>
+                <div class="shard-desc">封印于远古遗迹，能扭曲时间流动</div>
+            </div>
+            <div class="shard-card">
+                <div class="shard-icon">🌌</div>
+                <div class="shard-name">空间碎片</div>
+                <div class="shard-desc">沉于星泪湖底，连接不同空间的通道</div>
+            </div>
+            <div class="shard-card">
+                <div class="shard-icon">👁️</div>
+                <div class="shard-name">灵魂碎片</div>
+                <div class="shard-desc">封存在晶石洞窟，能感知生灵的意识</div>
+            </div>
+            <div class="shard-card">
+                <div class="shard-icon">🔮</div>
+                <div class="shard-name">命运碎片</div>
+                <div class="shard-desc">下落不明，传说能改写未来的轨迹</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ★★★ 第8页：世界地图与魔法体系 ★★★ -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>🗺️ 星落镇地理 & 魔法体系</h2>
+        
+        <h3>星落镇及周边地图</h3>
+        <div class="world-map">
+            <div class="map-grid">
+                <div class="map-loc hub">
+                    <span class="loc-icon">⭐</span>
+                    <span class="loc-name">中央广场（流星撞击坑）</span>
+                    <span class="loc-desc">星落镇的中心，传说流星曾坠落于此。四大势力在此交汇</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🏛️</span>
+                    <span class="loc-name">镇政厅</span>
+                    <span class="loc-desc">议会所在，地下藏有古老封印室</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🗼</span>
+                    <span class="loc-name">星塔</span>
+                    <span class="loc-desc">塔顶嵌有光明碎片，塞拉的居所</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🏪</span>
+                    <span class="loc-name">集市</span>
+                    <span class="loc-desc">商会联盟驻地，马库斯的商铺</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🍺</span>
+                    <span class="loc-name">酒馆</span>
+                    <span class="loc-desc">冒险者聚集地，情报交换中心</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🔨</span>
+                    <span class="loc-name">铁匠铺</span>
+                    <span class="loc-desc">老罗的工坊，藏有星核匕首</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🌲</span>
+                    <span class="loc-name">星落森林</span>
+                    <span class="loc-desc">北方古老森林，生命碎片藏匿处</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">⛏️</span>
+                    <span class="loc-name">星落矿洞</span>
+                    <span class="loc-desc">深处藏有晶石洞窟与远古遗迹</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🌊</span>
+                    <span class="loc-name">星泪湖</span>
+                    <span class="loc-desc">湖底有古代祭坛，空间碎片沉眠处</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🏕️</span>
+                    <span class="loc-name">暗影营地</span>
+                    <span class="loc-desc">暗影教团前哨站，森林边缘</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🌾</span>
+                    <span class="loc-name">星落草原</span>
+                    <span class="loc-desc">流星撞击坑边缘，星露花生长的沃土</span>
+                </div>
+                <div class="map-loc">
+                    <span class="loc-icon">🕳️</span>
+                    <span class="loc-name">地下密道</span>
+                    <span class="loc-desc">连接小镇各处的古老通道</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 24px;">✨ 星核魔法体系</h3>
+        <table class="magic-table">
+            <tr>
+                <th>魔法类型</th>
+                <th>对应碎片</th>
+                <th>效果</th>
+                <th>使用者</th>
+            </tr>
+            <tr>
+                <td><span class="highlight">星光共鸣</span></td>
+                <td>光明碎片</td>
+                <td>感知碎片位置，增强自身能量</td>
+                <td>塞拉、所有守护者</td>
+            </tr>
+            <tr>
+                <td><span class="highlight">暗影潜行</span></td>
+                <td>暗影碎片</td>
+                <td>穿越暗影，短暂隐身</td>
+                <td>暗影教团成员</td>
+            </tr>
+            <tr>
+                <td><span class="highlight">生命赐福</span></td>
+                <td>生命碎片</td>
+                <td>加速愈合，增强植物生长</td>
+                <td>林婆婆、草药师</td>
+            </tr>
+            <tr>
+                <td><span class="highlight">时光逆流</span></td>
+                <td>时间碎片</td>
+                <td>短暂回溯时间，预知未来片段</td>
+                <td>占星师奥琳</td>
+            </tr>
+            <tr>
+                <td><span class="highlight">空间穿梭</span></td>
+                <td>空间碎片</td>
+                <td>打开短距离传送门</td>
+                <td>泽菲尔（流浪旅人）</td>
+            </tr>
+            <tr>
+                <td><span class="highlight">心灵感应</span></td>
+                <td>灵魂碎片</td>
+                <td>读取情感，心灵沟通</td>
+                <td>占卜师玛雅</td>
+            </tr>
+            <tr>
+                <td><span class="highlight">命运编织</span></td>
+                <td>命运碎片</td>
+                <td>改变事件概率，改写结局</td>
+                <td>未知（传说级能力）</td>
+            </tr>
+        </table>
+
+        <h3 style="margin-top: 24px;">🌍 大陆地理</h3>
+        <table class="magic-table">
+            <tr><th>地区</th><th>特征</th><th>与星落镇的关系</th></tr>
+            <tr><td>艾瑟兰大陆</td><td>广阔的中世纪奇幻大陆</td><td>星落镇所在的大陆</td></tr>
+            <tr><td>北方王国</td><td>强大的人类帝国，学院所在</td><td>拓荒者的来源地，占星师奥琳的故乡</td></tr>
+            <tr><td>东方诸国</td><td>神秘的古文明地区</td><td>泽菲尔的故乡，有"龙泪"传说</td></tr>
+            <tr><td>暗影维度</td><td>濒临消亡的平行世界</td><td>星核碎片的真正来源地</td></tr>
+            <tr><td>星落山谷</td><td>被群山环绕的隐秘谷地</td><td>星落镇的所在地，流星撞击区</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- 第9页：技术架构 -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>⚙️ 技术架构</h2>
+        
+        <table>
+            <tr><th>技术栈</th><th>用途</th></tr>
+            <tr><td>HTML5 + CSS3</td><td>游戏UI框架，响应式布局，粒子动画</td></tr>
+            <tr><td>JavaScript (ES6+)</td><td>游戏引擎核心，AI对话引擎，状态管理</td></tr>
+            <tr><td>Canvas API</td><td>AI 程序化场景绘制，星空生成算法</td></tr>
+            <tr><td>Web Audio API</td><td>AI 音乐合成，程序化音效生成</td></tr>
+            <tr><td>CodeBuddy</td><td>核心开发工具，AI 辅助代码生成与调试</td></tr>
+        </table>
+        
+        <h3>游戏架构</h3>
+        <ul>
+            <li><span class="highlight">GameState</span> — 全局状态管理（金币/声望/精力/时间/背包/任务/关系）</li>
+            <li><span class="highlight">DialogueEngine</span> — AI 对话引擎（关键词匹配 + 上下文记忆 + 动态生成）</li>
+            <li><span class="highlight">GameController</span> — 游戏主控制器（UI渲染/事件处理/任务系统）</li>
+            <li><span class="highlight">NPC_DATABASE</span> — AI 生成的NPC完整数据库（6个角色）</li>
+            <li><span class="highlight">QUEST_DATABASE</span> — AI 生成的任务/剧情系统（5个主线任务）</li>
+            <li><span class="highlight">LOCATIONS</span> — 9个可探索场景</li>
+        </ul>
+    </div>
+</div>
+
+<!-- 第10页：开发工具 -->
+<div class="slide">
+    <div class="slide-content">
+        <h2>🛠️ 开发工具 — CodeBuddy</h2>
+        <p>本作品 <span class="highlight">全程使用 CodeBuddy（腾讯云 AI 编程助手）</span> 作为核心开发工具完成：</p>
+        
+        <h3>CodeBuddy 使用场景</h3>
+        <ul>
+            <li><span class="highlight">AI 代码生成</span>：游戏框架搭建、Canvas 场景绘制、音频系统实现</li>
+            <li><span class="highlight">AI 世界观创作</span>：NPC 角色设定、剧情分支、任务系统设计</li>
+            <li><span class="highlight">AI 辅助调试</span>：代码问题排查、性能优化、跨浏览器兼容</li>
+            <li><span class="highlight">AI 文档生成</span>：作品介绍、技术文档、代码注释</li>
+        </ul>
+        
+        <h3>开发过程</h3>
+        <p style="padding:16px;background:rgba(255,255,255,0.03);border-radius:8px;">
+            1. 使用 CodeBuddy 分析赛题 PDF，提取关键要求<br>
+            2. AI 辅助设计游戏世界观、NPC 角色和剧情分支<br>
+            3. AI 生成游戏框架代码（HTML/CSS/JS）<br>
+            4. AI 程序化生成场景视觉和音频系统<br>
+            5. AI 辅助测试和优化游戏体验<br>
+            6. 生成作品介绍文档和部署配置
+        </p>
+        
+        <div class="center" style="margin-top:24px;">
+            <span class="tag">CodeBuddy AI Coding</span>
+            <span class="tag">Canvas 程序化绘图</span>
+            <span class="tag">Web Audio API</span>
+            <span class="tag">ES6+ JavaScript</span>
+            <span class="tag">响应式设计</span>
+        </div>
+    </div>
+</div>
+
+<!-- 第11页：部署信息 -->
+<div class="slide">
+    <div class="slide-content center">
+        <h2>🚀 作品体验</h2>
+        <p style="font-size:1.2em;">作品已部署至浏览器环境，可直接在线体验</p>
+        <div style="margin:24px 0;padding:20px;background:rgba(255,255,255,0.03);border-radius:8px;">
+            <p style="font-size:1.1em;">🌐 <span class="highlight">在线链接</span>：本地部署 http://localhost:8080</p>
+            <p style="font-size:0.9em;color:#a09880;">（可使用 Cloud Studio 进行云端部署）</p>
+        </div>
+        
+        <h3 style="margin-top:32px;">操作说明</h3>
+        <ul style="display:inline-block;text-align:left;">
+            <li>🖱️ 点击场景区域与 NPC 互动</li>
+            <li>💬 在输入框中自由输入文字与 NPC 对话</li>
+            <li>🔘 点击选项按钮进行探索、移动、交易</li>
+            <li>📋 切换右侧面板查看背包/任务/关系</li>
+            <li>⭐ 完成5个主线任务，探索9个场景</li>
+        </ul>
+        
+        <div style="margin-top:40px;">
+            <p style="font-size:0.85em;color:#a09880;">
+                赛题三：叙事类游戏 | 腾讯云黑客松 游戏开发挑战赛<br>
+                AI CAN DO IT — AI 重塑叙事体验
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
